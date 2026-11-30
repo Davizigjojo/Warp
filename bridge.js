@@ -16,7 +16,7 @@ const FREE_CATALOG = [
   'opencode/iceman-free'
 ];
 
-const PORTS =;
+const PORTS = '40001,40002,40003,40004,40005'.split(',');
 let idx = 0;
 
 function nextPort() {
