@@ -17,15 +17,16 @@ if [ ! -f /usr/local/bin/wireproxy ]; then
   chmod +x /usr/local/bin/wireproxy
 fi
 
-for PORT in 40001 40002 40003 40004 40005; do
-  DIR="/tmp/warp/p${PORT}"
+for WPORT in 40001 40002 40003 40004 40005; do
+  DIR="/tmp/warp/p${WPORT}"
   mkdir -p "$DIR"
   cd "$DIR"
   wgcf register --accept-tos >/dev/null 2>&1 || true
   wgcf generate >/dev/null 2>&1 || true
-  printf "\n[Socks5]\nBindAddress = 127.0.0.1:${PORT}\n" >> "$DIR/wgcf-profile.conf"
+  printf "\n[Socks5]\nBindAddress = 127.0.0.1:${WPORT}\n" >> "$DIR/wgcf-profile.conf"
   wireproxy -c "$DIR/wgcf-profile.conf" >/dev/null 2>&1 &
 done
 
 cd /app
+export PORT=10000
 exec node /app/bridge.js
